@@ -1,0 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap");
+@import "tailwindcss";
+
+/* Short, very wide desktop windows: the landing hero spreads out and grows. */
+@custom-variant wide (@media (min-width: 80rem) and (min-aspect-ratio: 19/10));
+
+@theme {
+  /* We will paste your exact Figma colors & fonts here next */
+  --color-brand-green: #22c55e;
+  --color-brand-dark: #0f172a;
+
+  /* Fonts */
+  --font-display: "Baloo 2", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-bubble: "Nunito", sans-serif;
+
+  /* Landing hero: UI */
+  --color-ink: #1f2a44;
+  --color-ink-mid: #33415c;
+  --color-ink-soft: #4b5874;
+  --color-ink-muted: #75809a;
+  --color-leaf: #58cc02;
+  --color-leaf-edge: #46a302;
+  --color-leaf-deep: #2f7a00;
+  --color-leaf-tint: #e9f8e1;
+  --color-gold: #ffc800;
+  --color-gold-edge: #d9a800;
+  --color-gold-ink: #4a3500;
+  --color-sand: #efe7d8;
+  --color-sand-edge: #e2d6bf;
+
+  /* Navbar */
+  --color-xp-track: #e2e8f0;
+  --shadow-nav: 0px 12px 40px -10px #143c6480;
+
+  /* Landing hero: scene */
+  --color-sky-top: #7bceb1;
+  --color-sky-mid: #98ddd4;
+  --color-sky-low: #c6ebff;
+  --color-sky-base: #daf3ff;
+  --color-cloud: #dff5ce;
+  --color-cloud-mid: #e7f7e5;
+  --color-cloud-low: #e3f6da;
+  --color-snow: #f1faea;
+  --color-sun: #dcd233;
+  --color-sun-edge: #e1c800;
+  --color-sun-cheek: #d7a73f;
+  --color-peak: #b9c7e8;
+  --color-peak-shade: #98a7d4;
+  --color-peak-near: #a6b5dc;
+  --color-peak-near-shade: #8c9ed0;
+  --color-meadow: #a5e35b;
+  --color-pine: #2f9e44;
+  --color-canopy: #46a302;
+  --color-bark: #9c6b3c;
+  --color-river: #1cb0f6;
+  --color-river-edge: #1899d6;
+  --color-river-light: #7adbff;
+  --color-petal: #ff4b91;
+  --color-fox: #ff8a3d;
+  --color-fox-belly: #fff3e6;
+  --color-fox-cheek: #ff6b5e;
+  --color-fox-boot: #5b3a1e;
+  --color-hat: #e0bb78;
+  --color-hat-brim: #c8a05c;
+  --color-hat-band: #8c6a35;
+  --color-owl: #8b5cf6;
+  --color-owl-wing: #6d3fd8;
+  --color-owl-belly: #ede7ff;
+  --color-owl-feather: #c4b0fb;
+  --color-beak: #ff9600;
+
+  /* Landing worlds: UI */
+  --color-parchment: #fff8ec;
+  --color-ink-dim: #5b6782;
+  --color-ink-faint: #7a8499;
+  --color-star: #ffb800;
+  --color-amber: #d97706;
+  --color-gold-shade: #d9a800;
+  --color-gold-dark: #4a3500;
+  --color-river-tint: #dbf2fe;
+  --color-river-deep: #0a6fa3;
+  --color-leaf-wash: #e4f7d7;
+  --color-owl-tint: #ece5fe;
+  --color-owl-deep: #5b2dbf;
+  --color-clay: #ff9600;
+  --color-clay-edge: #d97b00;
+  --color-clay-tint: #ffeed6;
+  --color-clay-deep: #a85d00;
+  --color-rose: #ff4b8b;
+  --color-rose-edge: #d93a73;
+  --color-rose-tint: #ffe2ec;
+  --color-rose-deep: #b0245a;
+  --color-reef: #00bfb3;
+  --color-reef-edge: #009e94;
+  --color-reef-tint: #d6f5f3;
+  --color-reef-deep: #00756d;
+
+  /* Landing worlds: card scenes */
+  --color-sunny: #ffd43b;
+  --color-blush: #ffa84e;
+  --color-cocoa: #5c3d00;
+  --color-clay-hot: #ff7a00;
+  --color-coral: #ff4b4b;
+  --color-cream: #fff3d6;
+  --color-blossom: #ff86b8;
+  --color-ice: #e0e7ff;
+  --color-ice-shade: #c7d2fe;
+  --color-lilac: #c4b5fd;
+  --color-volcano: #c9692b;
+  --color-crater: #7a3e12;
+  --color-soil: #e8b56a;
+  --color-smoke: #f3f4f6;
+  --color-smoke-dark: #e5e7eb;
+  --color-lawn: #7ed957;
+  --color-shore: #ffe4a8;
+  --color-reef-red: #ff5a5f;
+  --color-reef-red-edge: #d93a3f;
+  --color-water-sky: #9fdeff;
+  --color-water-haze: #e6f8ff;
+  --color-forest-sky: #a8e2ff;
+  --color-forest-haze: #e9f8ff;
+  --color-ice-sky: #cdbfff;
+  --color-ice-haze: #f3eeff;
+  --color-earth-sky: #ffd798;
+  --color-earth-haze: #fff0d9;
+  --color-garden-sky: #ffcfe4;
+  --color-garden-haze: #fef4f9;
+  --color-reef-sky: #7be7de;
+
+  /* Side menu (from Figma) */
+  --background-image-drawer: linear-gradient(180deg, rgba(0, 0, 0, 0.41) 0%, rgba(103, 141, 72, 0.57) 0%, rgba(0, 0, 0, 0.59) 100%);
+  --shadow-drawer: -12px 0px 36px -8px #0F172A24;
+
+  /* Candy headline */
+  --color-candy-orange: #ffb02e;
+  --color-candy-orange-edge: #a34a00;
+  --color-candy-violet: #d08bff;
+  --color-candy-violet-edge: #5b2a9d;
+
+  /* Landing hero: ground and trees, repainted per world */
+  --color-tree-shine: #58cc02;
+  --color-water-meadow: #8fe0c4;
+  --color-water-ground: #3dbd9d;
+  --color-water-tree: #1c8577;
+  --color-water-tree-light: #2ba391;
+  --color-forest-meadow: #83c95a;
+  --color-forest-ground: #459a34;
+  --color-forest-tree: #1f6b35;
+  --color-forest-tree-light: #347f27;
+  --color-ice-ground: #f4f6ff;
+  --color-ice-tree: #8193d6;
+  --color-ice-tree-light: #a3b2ea;
+  --color-earth-ground: #cf9149;
+  --color-earth-tree: #7f8f35;
+  --color-earth-tree-light: #a3a13d;
+  --color-garden-meadow: #c3ec8f;
+  --color-garden-tree-light: #ffa9cd;
+  --color-garden-tree-shine: #ffd0e4;
+  --color-reef-ground: #f3cb80;
+
+  /* Motion */
+  --animate-enter: enter .7s cubic-bezier(.34, 1.7, .5, 1) backwards;
+  --animate-fill: fill 1.4s cubic-bezier(.3, .8, .3, 1) 2s backwards;
+  --animate-reveal: reveal linear both;
+  --animate-lean: lean 5s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-swim: swim 7s ease-in-out infinite;
+  --animate-buzz: buzz 6s ease-in-out infinite;
+  --animate-puff: puff 4s ease-out infinite;
+  --animate-fall: fall 10s linear infinite;
+  --animate-rise: rise 10s linear infinite;
+  --animate-burst: burst .9s cubic-bezier(.1, .7, .3, 1) both;
+  --animate-letter: letter .6s cubic-bezier(.3, .7, .4, 1) backwards;
+  --animate-flutter: flutter .22s ease-in-out infinite alternate;
+  --animate-run: run .3s ease-in-out infinite alternate;
+  --animate-step: step .18s ease-in-out infinite alternate;
+  --animate-leap: leap .55s cubic-bezier(.35, .1, .5, 1);
+  --animate-splat: splat .34s cubic-bezier(.5, 0, .9, .6) both;
+  --animate-drain: drain .75s cubic-bezier(.6, 0, .5, 1) both;
+  --animate-sweep: sweep 4s ease-in-out infinite backwards;
+  --animate-sparkle: sparkle 2.6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+  --animate-flicker: flicker 1s ease-in-out infinite alternate;
+  --animate-slide-in: slide-in .4s cubic-bezier(.2, .8, .2, 1);
+  --animate-jelly: jelly .6s ease-out;
+  --animate-nudge: nudge .7s ease-in-out infinite;
+  --animate-jiggle: jiggle .6s ease-in-out;
+  --animate-paint: paint 1.6s ease-in-out;
+  --animate-twinkle: twinkle 3.5s ease-in-out infinite;
+  --animate-pop: pop .5s cubic-bezier(.34, 1.56, .64, 1) both;
+  --animate-drift: drift 9s ease-in-out infinite alternate;
+  --animate-flap: flap .5s ease-in-out infinite alternate;
+  --animate-wave: wave 1.8s ease-in-out infinite;
+  --animate-breathe: breathe 3.6s ease-in-out infinite;
+  --animate-blink: blink 4.8s infinite;
+  --animate-hop: hop .7s cubic-bezier(.3, .7, .4, 1);
+  --animate-talk: talk .16s ease-in-out infinite alternate;
+
+  @keyframes twinkle { 50% { opacity: .3; } }
+  @keyframes enter { from { opacity: 0; scale: .2; } 40% { opacity: 1; } }
+  @keyframes fill { from { width: 0; } }
+  @keyframes reveal { from { opacity: 0; scale: .9; } }
+  @keyframes lean { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  @keyframes swim { 0%, 100% { transform: translate(-22px, 0); } 25% { transform: translate(0, -7px); } 50% { transform: translate(26px, 2px); } 75% { transform: translate(4px, 7px); } }
+  @keyframes buzz { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-46px, 16px); } 45% { transform: translate(-88px, -10px); } 70% { transform: translate(-30px, -24px); } }
+  @keyframes puff { from { transform: translateY(16px) scale(.6); opacity: 0; } 35% { opacity: 1; } to { transform: translate(10px, -34px) scale(1.25); opacity: 0; } }
+  @keyframes fall { from { transform: translate(0, -6%); } 50% { transform: translate(2.5rem, 50%); } to { transform: translate(0, 104%); } }
+  @keyframes rise { from { transform: translate(0, 104%); } 50% { transform: translate(-1.5rem, 50%); } to { transform: translate(0, -6%); } }
+  @keyframes burst { from { transform: scale(.3); } 60% { opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(180deg) scale(1.1); opacity: 0; } }
+  @keyframes letter {
+    0% { transform: scale(0) rotate(-30deg); }
+    55% { transform: scale(1.35, 1.2) rotate(8deg); }
+    78% { transform: scale(.9, .95); }
+  }
+  @keyframes flutter { to { transform: scaleX(.25); } }
+  @keyframes run { from { transform: rotate(5deg); } to { transform: translateY(-.5rem) rotate(9deg); } }
+  @keyframes step { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+  @keyframes leap { 45% { transform: translateY(-8rem) scale(.96, 1.06); } 88% { transform: scale(1.08, .9); } }
+  @keyframes splat { from { transform: scale(0) rotate(-40deg); } 30% { transform: scale(.7) rotate(-15deg); } to { transform: scale(4.8); } }
+  @keyframes drain { to { transform: translateY(calc(100% + 8rem)); } }
+  @keyframes sweep { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
+  @keyframes sparkle { 0%, 100% { transform: scale(.25) rotate(0); opacity: .2; } 50% { transform: scale(1.15) rotate(35deg); opacity: 1; } }
+  @keyframes glow { 50% { transform: scale(1.12); opacity: .7; } }
+  @keyframes flicker { from { transform: rotate(-5deg) scale(.95, 1); } to { transform: rotate(5deg) scale(1.05, 1.14); } }
+  @keyframes slide-in { from { transform: translateX(100%); } }
+  @keyframes jelly {
+    25% { transform: scale(1.09, .9); }
+    45% { transform: scale(.94, 1.08); }
+    65% { transform: scale(1.04, .97); }
+    82% { transform: scale(.99, 1.01); }
+  }
+  @keyframes nudge { 50% { transform: translateX(5px); } }
+  @keyframes jiggle { 25% { transform: rotate(-16deg) scale(1.2); } 50% { transform: rotate(13deg) scale(1.2); } 75% { transform: rotate(-7deg); } }
+  @keyframes paint { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes drift { to { transform: translateX(1.75rem); } }
+  @keyframes flap { to { transform: scaleY(.45); } }
+  @keyframes wave { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+  @keyframes breathe { 50% { transform: scale(1.012, .985); } }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+  @keyframes hop {
+    20% { transform: scale(1.06, .9); }
+    50% { transform: translateY(-110px) scale(.97, 1.04); }
+    85% { transform: scale(1.05, .93); }
+  }
+  @keyframes talk { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+}
+
+/* The Figma frame is 1440px wide. Sizes are in rem, so growing the root size with
+   the window scales the whole frame, as in Figma's fit-width preview (up to 1920px). */
+@media (min-width: 1440px) {
+  html {
+    font-size: min(calc(100vw / 90), calc(1920px / 90));
+  }
+}
